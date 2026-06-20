@@ -19,8 +19,48 @@ html, body, [class*="css"] {
 }
 
 .main { background-color: #0b0f1a; }
-[data-testid="stAppViewContainer"] { background-color: #0b0f1a; }
-[data-testid="stSidebar"] { background-color: #111827; border-right: 1px solid #1e2d45; }
+[data-testid="stAppViewContainer"] {
+    background-color: #0b0f1a;
+    background-image:
+        radial-gradient(ellipse 900px 500px at 15% 0%, rgba(56,189,248,0.07), transparent 60%),
+        radial-gradient(ellipse 900px 600px at 100% 30%, rgba(167,139,250,0.06), transparent 60%),
+        linear-gradient(rgba(148,163,184,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,0.035) 1px, transparent 1px);
+    background-size: auto, auto, 38px 38px, 38px 38px;
+}
+[data-testid="stSidebar"] {
+    background-color: #0e1422;
+    border-right: 1px solid #1e2d45;
+    background-image: linear-gradient(180deg, rgba(56,189,248,0.04), transparent 30%);
+}
+[data-testid="stSidebar"] .stMarkdown h3 {
+    color: #38bdf8;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+    margin-top: 4px;
+    margin-bottom: 12px;
+}
+[data-testid="stSidebar"] hr {
+    border-color: #1e2d45;
+    margin: 20px 0;
+}
+[data-testid="stSidebar"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] {
+    background-color: #131c30;
+    border-color: #233655;
+    border-radius: 8px;
+}
+[data-testid="stSidebar"] .stSlider {
+    padding-top: 4px;
+}
+[data-testid="stSidebar"] label {
+    font-size: 0.84rem;
+    color: #cbd5e1;
+}
+[data-testid="stSidebar"] [data-baseweb="tag"] {
+    background-color: #1e3a5f !important;
+    border-radius: 6px;
+}
 
 h1, h2, h3 { color: #e2f0fb; }
 p, label, div { color: #94a3b8; }
@@ -32,6 +72,27 @@ p, label, div { color: #94a3b8; }
     padding: 20px;
     text-align: center;
     margin: 6px 0;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+    opacity: 0.6;
+}
+.metric-card:hover {
+    transform: translateY(-3px);
+    border-color: #38bdf8;
+    box-shadow: 0 8px 24px rgba(56,189,248,0.12);
+}
+.metric-icon {
+    font-size: 1.1rem;
+    opacity: 0.55;
+    margin-bottom: 2px;
 }
 .metric-num {
     font-family: 'IBM Plex Mono', monospace;
@@ -84,6 +145,83 @@ p, label, div { color: #94a3b8; }
     font-size: 0.75rem;
     font-family: 'IBM Plex Mono', monospace;
     margin-bottom: 4px;
+}
+
+/* ── Motion: entrance + ambient life ───────────────────────────────────── */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes softGlow {
+    0%, 100% { box-shadow: 0 0 0px rgba(56,189,248,0); }
+    50%      { box-shadow: 0 0 22px rgba(56,189,248,0.10); }
+}
+@keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.35); opacity: 0.6; }
+}
+
+.metric-card {
+    animation: fadeUp 0.6s ease-out both;
+}
+.metric-card:nth-of-type(1) { animation-delay: 0.02s; }
+.metric-card:nth-of-type(2) { animation-delay: 0.10s; }
+.metric-card:nth-of-type(3) { animation-delay: 0.18s; }
+.metric-card:nth-of-type(4) { animation-delay: 0.26s; }
+
+[data-testid="stPlotlyChart"] {
+    animation: fadeUp 0.7s ease-out both, softGlow 5s ease-in-out infinite;
+    animation-delay: 0.2s, 1s;
+    border-radius: 14px;
+    transition: transform 0.25s ease;
+}
+[data-testid="stPlotlyChart"]:hover {
+    transform: scale(1.004);
+}
+
+[data-testid="stTabs"] {
+    animation: fadeUp 0.5s ease-out both;
+    animation-delay: 0.3s;
+}
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+    gap: 4px;
+    border-bottom: 1px solid #1e2d45;
+}
+[data-testid="stTabs"] [data-baseweb="tab"] {
+    background-color: transparent;
+    border-radius: 8px 8px 0 0;
+    padding: 10px 18px;
+    color: #64748b;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+[data-testid="stTabs"] [data-baseweb="tab"]:hover {
+    background-color: rgba(56,189,248,0.06);
+    color: #cbd5e1;
+}
+[data-testid="stTabs"] [aria-selected="true"] {
+    background-color: rgba(56,189,248,0.08) !important;
+    color: #38bdf8 !important;
+}
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+    background-color: #38bdf8;
+    height: 2.5px;
+}
+
+.legend-dot {
+    position: relative;
+}
+.legend-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+[data-testid="stDataFrame"] {
+    animation: fadeUp 0.5s ease-out both;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -153,14 +291,14 @@ STAKEHOLDER_COLORS = {
 }
 
 SECTOR_COLORS = {
-    "Banking": "#60a5fa",
-    "Energy": "#fbbf24",
-    "Technology": "#a78bfa",
-    "Consumer": "#34d399",
-    "Healthcare": "#f87171",
-    "Property": "#fb923c",
-    "Materials": "#94a3b8",
-    "Transport": "#f472b6",
+    "Banking": "#3b82f6",
+    "Energy": "#f59e0b",
+    "Technology": "#a855f7",
+    "Consumer": "#22d3ee",
+    "Healthcare": "#ef4444",
+    "Property": "#ec4899",
+    "Materials": "#84cc16",
+    "Transport": "#eab308",
 }
 
 def build_graph(selected_tickers, selected_types, max_stakeholders):
@@ -177,78 +315,179 @@ def build_graph(selected_tickers, selected_types, max_stakeholders):
                 G.add_edge(ticker, node_id, edge_type=stype)
     return G
 
+STAKEHOLDER_SYMBOLS = {
+    "shareholders": "diamond",
+    "executives": "diamond-wide",
+    "subsidiaries": "square",
+    "institutional": "diamond-tall",
+    "regulators": "hexagon",
+}
+
+def hex_to_rgba(hex_color, alpha):
+    h = hex_color.lstrip("#")
+    r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    return f"rgba({r},{g},{b},{alpha})"
+
 def plotly_network(G, selected_tickers, layout_algo):
     if layout_algo == "Spring":
-        pos = nx.spring_layout(G, seed=42, k=2.5)
+        pos = nx.spring_layout(G, seed=42, k=0.9, iterations=400)
     elif layout_algo == "Kamada-Kawai":
         pos = nx.kamada_kawai_layout(G)
     else:
         pos = nx.circular_layout(G)
 
-    edge_x, edge_y = [], []
-    for u, v in G.edges():
-        x0, y0 = pos[u]
-        x1, y1 = pos[v]
-        edge_x += [x0, x1, None]
-        edge_y += [y0, y1, None]
+    degree_dict = dict(G.degree())
 
-    edge_trace = go.Scatter(
-        x=edge_x, y=edge_y,
-        mode='lines',
-        line=dict(width=0.6, color='rgba(148,163,184,0.2)'),
-        hoverinfo='none'
-    )
+    # Pull stakeholder nodes that connect to only one company in toward that
+    # company's position — this is what stops single-link nodes from drifting
+    # to the far edges of the canvas and creating long straggling edges.
+    for node, attr in G.nodes(data=True):
+        if attr.get("node_type") != "company":
+            deg = degree_dict.get(node, 0)
+            if deg == 1:
+                neighbor = next(iter(G.neighbors(node)))
+                nx_, ny_ = pos[neighbor]
+                sx_, sy_ = pos[node]
+                pos[node] = (nx_ + (sx_ - nx_) * 0.32, ny_ + (sy_ - ny_) * 0.32)
+            elif deg >= 2:
+                neighbors = list(G.neighbors(node))
+                cx_ = sum(pos[nb][0] for nb in neighbors) / len(neighbors)
+                cy_ = sum(pos[nb][1] for nb in neighbors) / len(neighbors)
+                sx_, sy_ = pos[node]
+                pos[node] = (cx_ + (sx_ - cx_) * 0.45, cy_ + (sy_ - cy_) * 0.45)
 
     node_traces = []
 
+    def curved_edge_points(x0, y0, x1, y1, bend=0.12, steps=14):
+        """Quadratic-bezier-style curve so long edges arc gently instead of
+        cutting straight across the canvas — much calmer to look at."""
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        dx, dy = x1 - x0, y1 - y0
+        # perpendicular offset, scaled by edge length so short edges stay straight-ish
+        length = (dx ** 2 + dy ** 2) ** 0.5
+        px, py = -dy, dx
+        norm = (px ** 2 + py ** 2) ** 0.5 or 1
+        cx = mx + (px / norm) * length * bend
+        cy = my + (py / norm) * length * bend
+        xs, ys = [], []
+        for i in range(steps + 1):
+            t = i / steps
+            xt = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t ** 2 * x1
+            yt = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t ** 2 * y1
+            xs.append(xt)
+            ys.append(yt)
+        return xs, ys
+
+    # ── Edges, drawn per-stakeholder-type, as soft faded arcs rather than flat lines ──
+    for stype, color in STAKEHOLDER_COLORS.items():
+        ex, ey = [], []
+        for u, v, edata in G.edges(data=True):
+            if edata.get("edge_type") == stype:
+                x0, y0 = pos[u]
+                x1, y1 = pos[v]
+                xs, ys = curved_edge_points(x0, y0, x1, y1)
+                ex += xs + [None]
+                ey += ys + [None]
+        if ex:
+            node_traces.append(go.Scatter(
+                x=ex, y=ey,
+                mode='lines',
+                line=dict(width=0.7, color=hex_to_rgba(color, 0.14), shape='spline', smoothing=1.0),
+                hoverinfo='none',
+                showlegend=False
+            ))
+
+    # ── Company nodes: soft outer glow layer first, then crisp marker on top ──
+    company_nodes_list = [n for n in G.nodes() if G.nodes[n].get("node_type") == "company"]
     company_x, company_y, company_text, company_colors, company_sizes = [], [], [], [], []
-    for node, attr in G.nodes(data=True):
-        if attr.get("node_type") == "company":
-            x, y = pos[node]
-            company_x.append(x)
-            company_y.append(y)
-            d = SET50_DATA[node]
-            company_text.append(f"<b>{node}</b><br>{d['name']}<br>Sector: {d['sector']}")
-            company_colors.append(SECTOR_COLORS.get(d["sector"], "#94a3b8"))
-            company_sizes.append(22)
+    for node in company_nodes_list:
+        x, y = pos[node]
+        company_x.append(x)
+        company_y.append(y)
+        d = SET50_DATA[node]
+        deg = degree_dict.get(node, 1)
+        company_text.append(f"<b>{node}</b><br>{d['name']}<br>Sector: {d['sector']}<br>Connections: {deg}")
+        company_colors.append(SECTOR_COLORS.get(d["sector"], "#94a3b8"))
+        company_sizes.append(18 + min(deg, 20) * 1.6)
+
+    glow_colors = [hex_to_rgba(c, 0.16) for c in company_colors]
+    node_traces.append(go.Scatter(
+        x=company_x, y=company_y,
+        mode='markers',
+        marker=dict(size=[s * 1.9 for s in company_sizes], color=glow_colors,
+                    line=dict(width=0)),
+        hoverinfo='skip',
+        showlegend=False
+    ))
 
     node_traces.append(go.Scatter(
         x=company_x, y=company_y,
-        mode='markers+text',
-        text=[n for n in G.nodes() if G.nodes[n].get("node_type") == "company"],
-        textposition="top center",
-        textfont=dict(size=9, color="#e2f0fb", family="IBM Plex Mono"),
+        mode='markers',
         marker=dict(size=company_sizes, color=company_colors,
-                    line=dict(width=2, color="#0b0f1a"),
+                    line=dict(width=2.5, color="#f8fafc"),
+                    opacity=0.97,
                     symbol="circle"),
         hovertext=company_text,
         hoverinfo='text',
         name="Companies"
     ))
 
+    # Labels as their own trace, one per company, with position chosen by
+    # whichever neighbor is closest — pointing the label away from its
+    # nearest neighbor cuts down most of the overlap seen with "all top".
+    label_positions = ["top center", "bottom center", "middle right", "middle left"]
+    for i, node in enumerate(company_nodes_list):
+        x0, y0 = pos[node]
+        best_dir = "top center"
+        if len(company_nodes_list) > 1:
+            nearest_dx, nearest_dy, best_dist = 0, 1, float("inf")
+            for j, other in enumerate(company_nodes_list):
+                if i == j:
+                    continue
+                x1, y1 = pos[other]
+                dist = (x1 - x0) ** 2 + (y1 - y0) ** 2
+                if dist < best_dist:
+                    best_dist = dist
+                    nearest_dx, nearest_dy = x1 - x0, y1 - y0
+            if abs(nearest_dx) > abs(nearest_dy):
+                best_dir = "middle left" if nearest_dx > 0 else "middle right"
+            else:
+                best_dir = "bottom center" if nearest_dy > 0 else "top center"
+        node_traces.append(go.Scatter(
+            x=[x0], y=[y0],
+            mode='text',
+            text=[f"<b>{node}</b>"],
+            textposition=best_dir,
+            textfont=dict(size=12, color="#ffffff", family="IBM Plex Mono"),
+            hoverinfo='skip',
+            showlegend=False
+        ))
+
+    # ── Stakeholder nodes: distinct shape per type, sized by their own degree ──
     for stype, color in STAKEHOLDER_COLORS.items():
-        sx, sy, slabels, shover = [], [], [], []
+        sx, sy, ssize, shover = [], [], [], []
         for node, attr in G.nodes(data=True):
             if attr.get("node_type") == stype:
                 x, y = pos[node]
                 sx.append(x)
                 sy.append(y)
                 label = attr.get("label", node)
-                slabels.append(label[:20] + "…" if len(label) > 20 else label)
-                shover.append(f"{label}<br>Type: {stype}")
+                deg = degree_dict.get(node, 1)
+                ssize.append(7 + min(deg, 6) * 1.8)
+                shover.append(f"<b>{label}</b><br>Type: {stype.capitalize()}<br>Linked companies: {deg}")
         if sx:
             node_traces.append(go.Scatter(
                 x=sx, y=sy,
                 mode='markers',
-                marker=dict(size=8, color=color,
-                            line=dict(width=1, color="#0b0f1a"),
-                            symbol="diamond"),
+                marker=dict(size=ssize, color=hex_to_rgba(color, 0.85),
+                            line=dict(width=1.2, color=color),
+                            symbol=STAKEHOLDER_SYMBOLS.get(stype, "diamond")),
                 hovertext=shover,
                 hoverinfo='text',
                 name=stype.capitalize()
             ))
 
-    fig = go.Figure(data=[edge_trace] + node_traces)
+    fig = go.Figure(data=node_traces)
     fig.update_layout(
         paper_bgcolor="#0b0f1a",
         plot_bgcolor="#0b0f1a",
@@ -263,8 +502,14 @@ def plotly_network(G, selected_tickers, layout_algo):
         margin=dict(l=10, r=10, t=10, b=10),
         xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
         yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-        height=680,
+        height=760,
         hovermode='closest',
+        hoverlabel=dict(
+            bgcolor="#111827",
+            bordercolor="#38bdf8",
+            font=dict(color="#e2f0fb", size=13, family="IBM Plex Sans Thai")
+        ),
+        transition=dict(duration=400, easing="cubic-in-out"),
         font=dict(family="IBM Plex Sans Thai")
     )
     return fig
@@ -274,7 +519,7 @@ def plotly_network(G, selected_tickers, layout_algo):
 st.markdown("""
 <div class="title-block">
   <div class="title-main">SET50 Stakeholder Network</div>
-  <div class="title-sub">ความสัมพันธ์ระหว่างบริษัทใน SET50 กับ Stakeholders · Stock Exchange of Thailand</div>
+  <div class="title-sub">Mapping relationships between SET50-listed companies and their stakeholders · Stock Exchange of Thailand</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -282,27 +527,27 @@ st.markdown("---")
 
 # Sidebar
 with st.sidebar:
-    st.markdown("### 🎛️ ตั้งค่าการแสดงผล")
+    st.markdown("### 🎛️ Display Settings")
 
     sectors = sorted(set(v["sector"] for v in SET50_DATA.values()))
     selected_sectors = st.multiselect(
-        "กรอง Sector",
+        "Filter by sector",
         options=sectors,
-        default=sectors[:3],
-        help="เลือก sector ที่ต้องการดู"
+        default=sectors,
+        help="Choose which sectors to include"
     )
 
     filtered_tickers = [t for t, d in SET50_DATA.items() if d["sector"] in selected_sectors]
 
     selected_tickers = st.multiselect(
-        "เลือกบริษัท (SET50)",
+        "Select companies (SET50)",
         options=sorted(filtered_tickers),
-        default=sorted(filtered_tickers)[:10],
-        help="เลือกบริษัทที่ต้องการแสดงใน network"
+        default=sorted(filtered_tickers),
+        help="Choose which companies to show in the network"
     )
 
     st.markdown("---")
-    st.markdown("### 📌 ประเภท Stakeholder")
+    st.markdown("### 📌 Stakeholder Types")
     col1, col2 = st.columns(2)
     with col1:
         show_shareholders = st.checkbox("Shareholders", value=True)
@@ -312,10 +557,10 @@ with st.sidebar:
         show_institutional = st.checkbox("Institutional", value=True)
         show_regulators = st.checkbox("Regulators", value=False)
 
-    max_stakeholders = st.slider("จำนวน stakeholder ต่อประเภท", 1, 5, 3)
+    max_stakeholders = st.slider("Stakeholders shown per type", 1, 5, 3)
 
     st.markdown("---")
-    layout_algo = st.selectbox("Layout Algorithm", ["Spring", "Kamada-Kawai", "Circular"])
+    layout_algo = st.selectbox("Layout algorithm", ["Kamada-Kawai", "Spring", "Circular"])
 
 selected_types = []
 if show_shareholders: selected_types.append("shareholders")
@@ -325,80 +570,132 @@ if show_institutional: selected_types.append("institutional")
 if show_regulators: selected_types.append("regulators")
 
 if not selected_tickers:
-    st.warning("⚠️ กรุณาเลือกบริษัทอย่างน้อย 1 บริษัท")
+    st.warning("⚠️ Select at least one company to continue.")
     st.stop()
 
 if not selected_types:
-    st.warning("⚠️ กรุณาเลือก stakeholder อย่างน้อย 1 ประเภท")
+    st.warning("⚠️ Select at least one stakeholder type to continue.")
     st.stop()
 
 G = build_graph(selected_tickers, selected_types, max_stakeholders)
+degree_dict = dict(G.degree())
 
-# Metrics
+# Metrics — shown above the tabs so they stay visible regardless of view
 col1, col2, col3, col4 = st.columns(4)
 with col1:
-    st.markdown(f'<div class="metric-card"><div class="metric-num">{len(selected_tickers)}</div><div class="metric-label">Companies</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="metric-card"><div class="metric-icon">🏢</div><div class="metric-num">{len(selected_tickers)}</div><div class="metric-label">Companies</div></div>', unsafe_allow_html=True)
 with col2:
     company_nodes = sum(1 for _, d in G.nodes(data=True) if d.get("node_type") == "company")
     stakeholder_nodes = G.number_of_nodes() - company_nodes
-    st.markdown(f'<div class="metric-card"><div class="metric-num">{stakeholder_nodes}</div><div class="metric-label">Stakeholder Nodes</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="metric-card"><div class="metric-icon">🔗</div><div class="metric-num">{stakeholder_nodes}</div><div class="metric-label">Stakeholder Nodes</div></div>', unsafe_allow_html=True)
 with col3:
-    st.markdown(f'<div class="metric-card"><div class="metric-num">{G.number_of_edges()}</div><div class="metric-label">Connections</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="metric-card"><div class="metric-icon">↔️</div><div class="metric-num">{G.number_of_edges()}</div><div class="metric-label">Connections</div></div>', unsafe_allow_html=True)
 with col4:
     density = round(nx.density(G), 4)
-    st.markdown(f'<div class="metric-card"><div class="metric-num">{density}</div><div class="metric-label">Network Density</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="metric-card"><div class="metric-icon">📡</div><div class="metric-num">{density}</div><div class="metric-label">Network Density</div></div>', unsafe_allow_html=True)
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-# Legend
-legend_html = '<div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:12px;">'
-for stype, color in STAKEHOLDER_COLORS.items():
-    if stype in selected_types:
-        legend_html += f'<div class="legend-item"><span class="legend-dot" style="background:{color}"></span><span style="color:#94a3b8;font-size:0.82rem">{stype.capitalize()}</span></div>'
-legend_html += "</div>"
-st.markdown(legend_html, unsafe_allow_html=True)
+tab_network, tab_table, tab_stats = st.tabs(["🕸️  Network", "📋  Company Table", "📊  Statistics"])
 
-# Graph
-fig = plotly_network(G, selected_tickers, layout_algo)
-st.plotly_chart(fig, use_container_width=True)
+# ── Tab 1: Network graph ──────────────────────────────────────────────────
+with tab_network:
+    legend_html = '<div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:12px;">'
+    for stype, color in STAKEHOLDER_COLORS.items():
+        if stype in selected_types:
+            legend_html += f'<div class="legend-item"><span class="legend-dot" style="background:{color}"></span><span style="color:#94a3b8;font-size:0.82rem">{stype.capitalize()}</span></div>'
+    legend_html += "</div>"
+    st.markdown(legend_html, unsafe_allow_html=True)
 
-# Company detail table
-st.markdown("---")
-st.markdown("### 📋 รายละเอียดบริษัทที่เลือก")
-rows = []
-for ticker in sorted(selected_tickers):
-    d = SET50_DATA[ticker]
-    rows.append({
-        "Ticker": ticker,
-        "Company": d["name"],
-        "Sector": d["sector"],
-        "Major Shareholders": ", ".join(d["shareholders"][:2]),
-        "CEO/Executive": d["executives"][0] if d["executives"] else "-",
-    })
-df = pd.DataFrame(rows)
-st.dataframe(df, use_container_width=True, hide_index=True)
+    st.info("🔍 **Tip:** Scroll to zoom in, click-drag to pan. With all 50 companies shown, zoom into a cluster to read labels clearly — use the sidebar to narrow down companies for a cleaner view.")
 
-# Network stats
-st.markdown("---")
-st.markdown("### 📊 Network Statistics")
-col_a, col_b = st.columns(2)
+    fig = plotly_network(G, selected_tickers, layout_algo)
+    st.plotly_chart(fig, use_container_width=True, config={"scrollZoom": True})
 
-with col_a:
-    st.markdown("**Top 10 Nodes by Degree (Connections)**")
-    degree_dict = dict(G.degree())
-    top_nodes = sorted(degree_dict.items(), key=lambda x: x[1], reverse=True)[:10]
-    df_deg = pd.DataFrame(top_nodes, columns=["Node", "Degree"])
-    df_deg["Node"] = df_deg["Node"].apply(lambda x: x.split("::")[-1])
-    st.dataframe(df_deg, use_container_width=True, hide_index=True)
+    st.caption("Node size scales with degree (number of connections). Hover any node for full details.")
 
-with col_b:
-    st.markdown("**Sector Distribution**")
-    sector_count = {}
-    for t in selected_tickers:
-        s = SET50_DATA[t]["sector"]
-        sector_count[s] = sector_count.get(s, 0) + 1
-    df_sec = pd.DataFrame(list(sector_count.items()), columns=["Sector", "Count"]).sort_values("Count", ascending=False)
-    st.dataframe(df_sec, use_container_width=True, hide_index=True)
+# ── Tab 2: Company detail table ───────────────────────────────────────────
+with tab_table:
+    st.markdown("### Company Details")
+    rows = []
+    for ticker in sorted(selected_tickers):
+        d = SET50_DATA[ticker]
+        rows.append({
+            "Ticker": ticker,
+            "Company": d["name"],
+            "Sector": d["sector"],
+            "Major Shareholders": ", ".join(d["shareholders"][:2]),
+            "CEO/Executive": d["executives"][0] if d["executives"] else "-",
+            "Connections": degree_dict.get(ticker, 0),
+        })
+    df = pd.DataFrame(rows)
+    st.dataframe(df, use_container_width=True, hide_index=True)
+
+    csv = df.to_csv(index=False).encode("utf-8")
+    st.download_button("⬇ Download as CSV", csv, "set50_companies.csv", "text/csv")
+
+# ── Tab 3: Network statistics ─────────────────────────────────────────────
+with tab_stats:
+    col_a, col_b = st.columns(2)
+
+    with col_a:
+        st.markdown("**Top 10 Nodes by Degree (Connections)**")
+        top_nodes = sorted(degree_dict.items(), key=lambda x: x[1], reverse=True)[:10]
+        df_deg = pd.DataFrame(top_nodes, columns=["Node", "Degree"])
+        df_deg["Node"] = df_deg["Node"].apply(lambda x: x.split("::")[-1])
+        st.dataframe(df_deg, use_container_width=True, hide_index=True)
+
+    with col_b:
+        st.markdown("**Sector Distribution**")
+        sector_count = {}
+        for t in selected_tickers:
+            s = SET50_DATA[t]["sector"]
+            sector_count[s] = sector_count.get(s, 0) + 1
+
+        pie_fig = go.Figure(data=[go.Pie(
+            labels=list(sector_count.keys()),
+            values=list(sector_count.values()),
+            hole=0.55,
+            marker=dict(colors=[SECTOR_COLORS.get(s, "#94a3b8") for s in sector_count.keys()],
+                        line=dict(color="#0b0f1a", width=2)),
+            textfont=dict(color="#e2f0fb", size=12, family="IBM Plex Sans Thai"),
+            hoverinfo='label+value+percent'
+        )])
+        pie_fig.update_layout(
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            showlegend=True,
+            legend=dict(font=dict(color="#94a3b8", size=11)),
+            margin=dict(l=10, r=10, t=10, b=10),
+            height=320,
+        )
+        st.plotly_chart(pie_fig, use_container_width=True)
+
+    st.markdown("---")
+    st.markdown("**Stakeholder Type Breakdown**")
+    stype_count = {}
+    for _, d in G.nodes(data=True):
+        nt = d.get("node_type")
+        if nt and nt != "company":
+            stype_count[nt] = stype_count.get(nt, 0) + 1
+    if stype_count:
+        bar_fig = go.Figure(data=[go.Bar(
+            x=list(stype_count.keys()),
+            y=list(stype_count.values()),
+            marker=dict(color=[STAKEHOLDER_COLORS.get(k, "#94a3b8") for k in stype_count.keys()]),
+            text=list(stype_count.values()),
+            textposition='outside'
+        )])
+        bar_fig.update_layout(
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            margin=dict(l=10, r=10, t=10, b=10),
+            height=280,
+            xaxis=dict(color="#94a3b8", showgrid=False),
+            yaxis=dict(color="#94a3b8", showgrid=True, gridcolor="rgba(148,163,184,0.1)"),
+            font=dict(family="IBM Plex Sans Thai")
+        )
+        st.plotly_chart(bar_fig, use_container_width=True)
 
 st.markdown("---")
 st.markdown('<p style="text-align:center;color:#334155;font-size:0.8rem">SET50 Social Network · Data for educational purposes · Built with Streamlit + NetworkX + Plotly</p>', unsafe_allow_html=True)
